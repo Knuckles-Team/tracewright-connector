@@ -1,0 +1,69 @@
+"""The data locations of the surface: one per declared source."""
+
+from scion_sdk.surface_contracts import DataLocation
+
+LOCATIONS = (
+    DataLocation(
+        "tracewright_run_erc",
+        ("KiCadErcReport",),
+        "TRACEWRIGHT_COMMAND",
+        "tracewright_run_erc",
+        federation_key="id",
+    ),
+    DataLocation(
+        "tracewright_run_drc",
+        ("KiCadDrcReport",),
+        "TRACEWRIGHT_COMMAND",
+        "tracewright_run_drc",
+        federation_key="id",
+    ),
+    DataLocation(
+        "tracewright_export_netlist",
+        ("KiCadNetlist",),
+        "TRACEWRIGHT_COMMAND",
+        "tracewright_export_netlist",
+        federation_key="id",
+    ),
+    DataLocation(
+        "tracewright_export_bom",
+        ("KiCadBom",),
+        "TRACEWRIGHT_COMMAND",
+        "tracewright_export_bom",
+        federation_key="id",
+    ),
+    DataLocation(
+        "tracewright_export_gerbers",
+        ("KiCadGerberSet",),
+        "TRACEWRIGHT_COMMAND",
+        "tracewright_export_gerbers",
+        federation_key="id",
+    ),
+    DataLocation(
+        "tracewright_export_drill",
+        ("KiCadDrillSet",),
+        "TRACEWRIGHT_COMMAND",
+        "tracewright_export_drill",
+        federation_key="id",
+    ),
+    DataLocation(
+        "tracewright_export_pos",
+        ("KiCadPlacementFile",),
+        "TRACEWRIGHT_COMMAND",
+        "tracewright_export_pos",
+        federation_key="id",
+    ),
+    DataLocation(
+        "tracewright_export_step",
+        ("KiCadStepModel",),
+        "TRACEWRIGHT_COMMAND",
+        "tracewright_export_step",
+        federation_key="id",
+    ),
+    DataLocation(
+        "tracewright_export_glb",
+        ("KiCadGlbModel",),
+        "TRACEWRIGHT_COMMAND",
+        "tracewright_export_glb",
+        federation_key="id",
+    ),
+)

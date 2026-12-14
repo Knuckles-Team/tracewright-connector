@@ -1,0 +1,107 @@
+@prefix : <https://knuckles-team.github.io/ontology/connector/tracewright#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Tracewright classes. Every class extends the parents the declared catalog of the
+# pinned medulla release holds, through rdfs:subClassOf. The pack never imports
+# the parent ontology. The join properties carry the fleet joins the spec states.
+
+:KiCadErcReport a owl:Class ;
+    rdfs:subClassOf core:Assessment, core:Concept ;
+    rdfs:label "Ki Cad Erc Report" ;
+    rdfs:comment "A ki cad erc report record the connector serves." .
+
+:KiCadDrcReport a owl:Class ;
+    rdfs:subClassOf core:Assessment, core:Concept ;
+    rdfs:label "Ki Cad Drc Report" ;
+    rdfs:comment "A ki cad drc report record the connector serves." .
+
+:KiCadNetlist a owl:Class ;
+    rdfs:subClassOf core:Document, core:Concept ;
+    rdfs:label "Ki Cad Netlist" ;
+    rdfs:comment "A ki cad netlist record the connector serves." .
+
+:KiCadBom a owl:Class ;
+    rdfs:subClassOf core:Document, core:Concept ;
+    rdfs:label "Ki Cad Bom" ;
+    rdfs:comment "A ki cad bom record the connector serves." .
+
+:KiCadGerberSet a owl:Class ;
+    rdfs:subClassOf core:Artifact, core:Concept ;
+    rdfs:label "Ki Cad Gerber Set" ;
+    rdfs:comment "A ki cad gerber set record the connector serves." .
+
+:KiCadDrillSet a owl:Class ;
+    rdfs:subClassOf core:Artifact, core:Concept ;
+    rdfs:label "Ki Cad Drill Set" ;
+    rdfs:comment "A ki cad drill set record the connector serves." .
+
+:KiCadPlacementFile a owl:Class ;
+    rdfs:subClassOf core:Document, core:Concept ;
+    rdfs:label "Ki Cad Placement File" ;
+    rdfs:comment "A ki cad placement file record the connector serves." .
+
+:KiCadStepModel a owl:Class ;
+    rdfs:subClassOf core:Artifact, core:Concept ;
+    rdfs:label "Ki Cad Step Model" ;
+    rdfs:comment "A ki cad step model record the connector serves." .
+
+:KiCadGlbModel a owl:Class ;
+    rdfs:subClassOf core:Artifact, core:Concept ;
+    rdfs:label "Ki Cad Glb Model" ;
+    rdfs:comment "A ki cad glb model record the connector serves." .
+
+:lineComponent a owl:ObjectProperty ;
+    rdfs:label "line component" ;
+    rdfs:comment "Links a ki cad bom to the supplychainitem it joins on." ;
+    rdfs:domain :KiCadBom ;
+    rdfs:range core:SupplyChainItem .
+
+:boardArtifact a owl:ObjectProperty ;
+    rdfs:label "board artifact" ;
+    rdfs:comment "Links a ki cad step model to the artifact it joins on." ;
+    rdfs:domain :KiCadStepModel ;
+    rdfs:range core:Artifact .
+
+:designIdentity a owl:ObjectProperty ;
+    rdfs:label "design identity" ;
+    rdfs:comment "Links a ki cad netlist to the identitygroup it joins on." ;
+    rdfs:domain :KiCadNetlist ;
+    rdfs:range core:IdentityGroup .
+
+:placementIdentity a owl:ObjectProperty ;
+    rdfs:label "placement identity" ;
+    rdfs:comment "Links a ki cad placement file to the identitygroup it joins on." ;
+    rdfs:domain :KiCadPlacementFile ;
+    rdfs:range core:IdentityGroup .
+
+:ercFindings a owl:ObjectProperty ;
+    rdfs:label "erc findings" ;
+    rdfs:comment "Links a ki cad erc report to the assessment it joins on." ;
+    rdfs:domain :KiCadErcReport ;
+    rdfs:range core:Assessment .
+
+:drcFindings a owl:ObjectProperty ;
+    rdfs:label "drc findings" ;
+    rdfs:comment "Links a ki cad drc report to the assessment it joins on." ;
+    rdfs:domain :KiCadDrcReport ;
+    rdfs:range core:Assessment .
+
+:fabricationPackage a owl:ObjectProperty ;
+    rdfs:label "fabrication package" ;
+    rdfs:comment "Links a ki cad gerber set to the artifact it joins on." ;
+    rdfs:domain :KiCadGerberSet ;
+    rdfs:range core:Artifact .
+
+:drillPackage a owl:ObjectProperty ;
+    rdfs:label "drill package" ;
+    rdfs:comment "Links a ki cad drill set to the artifact it joins on." ;
+    rdfs:domain :KiCadDrillSet ;
+    rdfs:range core:Artifact .
+
+:viewableModel a owl:ObjectProperty ;
+    rdfs:label "viewable model" ;
+    rdfs:comment "Links a ki cad glb model to the artifact it joins on." ;
+    rdfs:domain :KiCadGlbModel ;
+    rdfs:range core:Artifact .
