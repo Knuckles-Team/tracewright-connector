@@ -13,8 +13,8 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 - Ontology: `tracewright_connector/ontology/tracewright.ttl:10` declares the record classes with their catalog parents and the join properties.
 - Tests: `tests/test_api_client.py:22` binds row `CONN-TRACEWRIGHT-CONNECTOR-R001`.
 - Existing rows: `CONN-TRACEWRIGHT-CONNECTOR-R001`, `CONN-TRACEWRIGHT-CONNECTOR-R002`, `CONN-TRACEWRIGHT-CONNECTOR-R003` in [requirements.md](requirements.md).
-- Test of the guard: `tests/test_api_client.py:92` binds row `CONN-TRACEWRIGHT-CONNECTOR-R002`.
-- Refusals: `tests/test_api_client.py:84` binds row `CONN-TRACEWRIGHT-CONNECTOR-R002` over every contract step.
+- Test of the guard: `tests/test_api_client.py:134` binds row `CONN-TRACEWRIGHT-CONNECTOR-R002`.
+- Refusals: `tests/test_api_client.py:126` binds row `CONN-TRACEWRIGHT-CONNECTOR-R002` over every contract step.
 - Join test: `tests/test_ontology.py:29` binds row `CONN-TRACEWRIGHT-CONNECTOR-R003`.
 - Cross-repo row: `SCION-CONNECTOR-CONTROL-R019.1` (the SDK components the connector builds on).
 

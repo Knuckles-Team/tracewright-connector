@@ -30,19 +30,61 @@ def test_each_operation_calls_its_endpoint(tmp_path, monkeypatch):
     Api().run_drc("x")
     assert record.read_text().splitlines() == ["pcb", "drc", "--severity-all", "x"]
     Api().export_netlist("x")
-    assert record.read_text().splitlines() == ["sch", "export", "netlist", "--output", "{schematic}.net"]
+    assert record.read_text().splitlines() == [
+        "sch",
+        "export",
+        "netlist",
+        "--output",
+        "{schematic}.net",
+    ]
     Api().export_bom("x")
-    assert record.read_text().splitlines() == ["sch", "export", "bom", "--output", "{schematic}.bom.csv"]
+    assert record.read_text().splitlines() == [
+        "sch",
+        "export",
+        "bom",
+        "--output",
+        "{schematic}.bom.csv",
+    ]
     Api().export_gerbers("x")
-    assert record.read_text().splitlines() == ["pcb", "export", "gerbers", "--output", "{board}_gerbers"]
+    assert record.read_text().splitlines() == [
+        "pcb",
+        "export",
+        "gerbers",
+        "--output",
+        "{board}_gerbers",
+    ]
     Api().export_drill("x")
-    assert record.read_text().splitlines() == ["pcb", "export", "drill", "--output", "{board}.gbrdrl"]
+    assert record.read_text().splitlines() == [
+        "pcb",
+        "export",
+        "drill",
+        "--output",
+        "{board}.gbrdrl",
+    ]
     Api().export_pos("x")
-    assert record.read_text().splitlines() == ["pcb", "export", "pos", "--output", "{board}.pos"]
+    assert record.read_text().splitlines() == [
+        "pcb",
+        "export",
+        "pos",
+        "--output",
+        "{board}.pos",
+    ]
     Api().export_step("x")
-    assert record.read_text().splitlines() == ["pcb", "export", "step", "--output", "{board}.step"]
+    assert record.read_text().splitlines() == [
+        "pcb",
+        "export",
+        "step",
+        "--output",
+        "{board}.step",
+    ]
     Api().export_glb("x")
-    assert record.read_text().splitlines() == ["pcb", "export", "glb", "--output", "{board}.glb"]
+    assert record.read_text().splitlines() == [
+        "pcb",
+        "export",
+        "glb",
+        "--output",
+        "{board}.glb",
+    ]
 
 
 # spec: CONN-TRACEWRIGHT-CONNECTOR-R001
