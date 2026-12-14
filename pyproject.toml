@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tracewright-connector"
 version = "0.1.0"
-description = "MCP connector for Tracewright."
+description = "Runs KiCad command-line checks and exports for PCB design validation inside a bounded project sandbox."
 readme = "README.md"
 requires-python = ">=3.12, <3.15"
 dependencies = ["scion-sdk[mcp]>=0.16.0,<0.17", "rdflib>=7.6.0"]

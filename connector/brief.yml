@@ -1,0 +1,195 @@
+name: tracewright
+summary: 'PCB design and validation over the KiCad command line: ERC, DRC, netlist, BOM, Gerber, drill,
+  pick-and-place, STEP and glTF export, bounded in a project sandbox. SPICE simulation (ngspice batch)
+  is the documented second toolchain of the merged spicebench scope; one CLI binary per brief is a generator
+  gap. Read-only design artifacts.'
+description: Runs KiCad command-line checks and exports for PCB design validation inside a bounded project
+  sandbox.
+kind: cli
+cli:
+  command: kicad-cli
+  command_env: TRACEWRIGHT_COMMAND
+  timeout: 300
+  vectors:
+  - name: run_erc
+    summary: Run the KiCad electrical rules check on a schematic.
+    arguments:
+    - schematic
+    args:
+    - sch
+    - erc
+    - --severity-all
+    - '{schematic}'
+    artifacts:
+    - '*.json'
+    record:
+      class: KiCadErcReport
+      parent: Assessment
+  - name: run_drc
+    summary: Run the KiCad design rules check on a board.
+    arguments:
+    - board
+    args:
+    - pcb
+    - drc
+    - --severity-all
+    - '{board}'
+    artifacts:
+    - '*.json'
+    record:
+      class: KiCadDrcReport
+      parent: Assessment
+  - name: export_netlist
+    summary: Export the schematic netlist.
+    arguments:
+    - schematic
+    args:
+    - sch
+    - export
+    - netlist
+    - --output
+    - '{schematic}.net'
+    record:
+      class: KiCadNetlist
+      parent: Document
+  - name: export_bom
+    summary: Export the bill of materials from the schematic.
+    arguments:
+    - schematic
+    args:
+    - sch
+    - export
+    - bom
+    - --output
+    - '{schematic}.bom.csv'
+    record:
+      class: KiCadBom
+      parent: Document
+  - name: export_gerbers
+    summary: Export the Gerber set from a board.
+    arguments:
+    - board
+    args:
+    - pcb
+    - export
+    - gerbers
+    - --output
+    - '{board}_gerbers'
+    artifacts:
+    - '*.gbr'
+    - '*.gbrjob'
+    record:
+      class: KiCadGerberSet
+      parent: Artifact
+  - name: export_drill
+    summary: Export the drill files from a board.
+    arguments:
+    - board
+    args:
+    - pcb
+    - export
+    - drill
+    - --output
+    - '{board}.gbrdrl'
+    record:
+      class: KiCadDrillSet
+      parent: Artifact
+  - name: export_pos
+    summary: Export the pick-and-place file from a board.
+    arguments:
+    - board
+    args:
+    - pcb
+    - export
+    - pos
+    - --output
+    - '{board}.pos'
+    record:
+      class: KiCadPlacementFile
+      parent: Document
+  - name: export_step
+    summary: Export the 3D STEP model of a board.
+    arguments:
+    - board
+    args:
+    - pcb
+    - export
+    - step
+    - --output
+    - '{board}.step'
+    record:
+      class: KiCadStepModel
+      parent: Artifact
+  - name: export_glb
+    summary: Export the glTF binary model of a board.
+    arguments:
+    - board
+    args:
+    - pcb
+    - export
+    - glb
+    - --output
+    - '{board}.glb'
+    record:
+      class: KiCadGlbModel
+      parent: Artifact
+joins:
+- question: Do the BOM lines of this KiCad schematic exist in partsbin with stock and lifecycle, and does
+    the board target match the firmwright firmware?
+  connectors:
+  - partsbin-connector
+  - firmwright-connector
+  keys: BOM part numbers to Digi-Key and Mouser part numbers; board name to firmware board
+  owl: KiCadBom lineComponent core:Device; KiCadStepModel boardArtifact core:Artifact
+  properties:
+  - name: lineComponent
+    domain: KiCadBom
+    range: SupplyChainItem
+  - name: boardArtifact
+    domain: KiCadStepModel
+    range: Artifact
+  shacl: every BOM line resolves to a catalogue component; every board export names an artifact
+  uql: SELECT ?b ?d WHERE { ?b a tw:KiCadBom ; tw:lineComponent ?d }
+- question: Which design identities does this netlist and placement share with concordance and the parts
+    it names?
+  connectors:
+  - concordance-connector
+  - partsbin-connector
+  keys: reference designators and part identities to concordance QIDs
+  owl: KiCadNetlist designIdentity core:IdentityGroup; KiCadPlacementFile placementIdentity core:IdentityGroup
+  properties:
+  - name: designIdentity
+    domain: KiCadNetlist
+    range: IdentityGroup
+  - name: placementIdentity
+    domain: KiCadPlacementFile
+    range: IdentityGroup
+  shacl: every netlist names the identities of its parts
+  uql: SELECT ?n ?id WHERE { ?n a tw:KiCadNetlist ; tw:designIdentity ?id }
+- question: Which design rule and ERC findings does the tracewright board carry into the firmwright firmware
+    review and the partsbin lifecycle check?
+  connectors:
+  - firmwright-connector
+  - partsbin-connector
+  keys: ERC and DRC finding ids to firmware review items and part lifecycle states
+  owl: KiCadErcReport ercFindings core:Assessment; KiCadDrcReport drcFindings core:Assessment; KiCadGerberSet
+    fabricationPackage core:Artifact; KiCadDrillSet drillPackage core:Artifact; KiCadGlbModel viewableModel
+    core:Artifact
+  properties:
+  - name: ercFindings
+    domain: KiCadErcReport
+    range: Assessment
+  - name: drcFindings
+    domain: KiCadDrcReport
+    range: Assessment
+  - name: fabricationPackage
+    domain: KiCadGerberSet
+    range: Artifact
+  - name: drillPackage
+    domain: KiCadDrillSet
+    range: Artifact
+  - name: viewableModel
+    domain: KiCadGlbModel
+    range: Artifact
+  shacl: every rule check report is filed as an assessment; every export package is an artifact
+  uql: SELECT ?e ?a WHERE { ?e a tw:KiCadErcReport ; tw:ercFindings ?a }
