@@ -76,8 +76,8 @@ The join properties the ontology declares for this question:
 ### CQ-3 Which design rule and ERC findings does the tracewright board carry into the firmwright firmware review and the partsbin lifecycle check?
 
 - Join keys: ERC and DRC finding ids to firmware review items and part lifecycle states
-- OWL: KiCadErcReport ercFindings core:Assessment; KiCadDrcReport drcFindings core:Assessment; KiCadGerberSet fabricationPackage core:Artifact; KiCadDrillSet drillPackage core:Artifact; KiCadGlbModel viewableModel core:Artifact
-- SHACL: every rule check report is filed as an assessment; every export package is an artifact
+- OWL: KiCadErcReport ercFindings core:Assessment; KiCadDrcReport drcFindings core:Assessment; KiCadGerberSet fabricationPackage core:Artifact; KiCadDrillSet drillPackage core:Artifact; KiCadGlbModel viewableModel core:Artifact; FabricationCheck fabricationAssessment core:Assessment
+- SHACL: every rule check report is filed as an assessment; every export package is an artifact; every fabrication check is filed as an assessment
 - UQL: SELECT ?e ?a WHERE { ?e a tw:KiCadErcReport ; tw:ercFindings ?a }
 
 The join properties the ontology declares for this question:
@@ -87,3 +87,4 @@ The join properties the ontology declares for this question:
 - `:fabricationPackage` joins `:KiCadGerberSet` onto the declared core class `core:Artifact`.
 - `:drillPackage` joins `:KiCadDrillSet` onto the declared core class `core:Artifact`.
 - `:viewableModel` joins `:KiCadGlbModel` onto the declared core class `core:Artifact`.
+- `:fabricationAssessment` joins `:FabricationCheck` onto the declared core class `core:Assessment`.

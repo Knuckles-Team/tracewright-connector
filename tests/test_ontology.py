@@ -21,6 +21,7 @@ JOINS = (
     ("fabricationPackage", "Artifact"),
     ("drillPackage", "Artifact"),
     ("viewableModel", "Artifact"),
+    ("fabricationAssessment", "Assessment"),
 )
 
 

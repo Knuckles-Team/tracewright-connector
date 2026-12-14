@@ -66,4 +66,11 @@ LOCATIONS = (
         "tracewright_export_glb",
         federation_key="id",
     ),
+    DataLocation(
+        "tracewright_fab_check",
+        ("FabricationCheck",),
+        "TRACEWRIGHT_COMMAND",
+        "tracewright_fab_check",
+        federation_key="id",
+    ),
 )

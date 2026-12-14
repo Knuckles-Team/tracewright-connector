@@ -25,6 +25,7 @@ The SDK serves one tool per vector, named `tracewright_<vector>`.
 | `tracewright_export_pos` | Export the pick-and-place file from a board |
 | `tracewright_export_step` | Export the 3D STEP model of a board |
 | `tracewright_export_glb` | Export the glTF binary model of a board |
+| `tracewright_fab_check` | Check a board against a fabricator capability profile: run the KiCad design rules check with the fabricator's published minimum track width, clearance and drill |
 
 ## Data sources
 
@@ -41,6 +42,7 @@ Declared in `tracewright_connector/connector_sources.py` and served as `connecto
 | `tracewright_export_pos` | `tracewright_export_pos` | `KiCadPlacementFile` |
 | `tracewright_export_step` | `tracewright_export_step` | `KiCadStepModel` |
 | `tracewright_export_glb` | `tracewright_export_glb` | `KiCadGlbModel` |
+| `tracewright_fab_check` | `tracewright_fab_check` | `FabricationCheck` |
 
 ## Installation
 

@@ -19,3 +19,4 @@ Read before you change. Ask for approval before any write; delete only after the
 - `tracewright_export_pos`: Export the pick-and-place file from a board.
 - `tracewright_export_step`: Export the 3D STEP model of a board.
 - `tracewright_export_glb`: Export the glTF binary model of a board.
+- `tracewright_fab_check`: Check a board against a fabricator capability profile: run the KiCad design rules check with the fabricator's published minimum track width, clearance and drill.

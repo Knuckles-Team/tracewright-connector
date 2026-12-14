@@ -85,6 +85,17 @@ def test_each_operation_calls_its_endpoint(tmp_path, monkeypatch):
         "--output",
         "{board}.glb",
     ]
+    Api().fab_check("x", "x")
+    assert record.read_text().splitlines() == [
+        "pcb",
+        "drc",
+        "--severity-all",
+        "--format",
+        "json",
+        "--output",
+        "fab_drc.json",
+        "fab.kicad_pcb",
+    ]
 
 
 # spec: CONN-TRACEWRIGHT-CONNECTOR-R001
@@ -93,7 +104,7 @@ def test_the_run_is_bounded_by_the_timeout_setting(tmp_path, monkeypatch):
     monkeypatch.setenv("TRACEWRIGHT_COMMAND", _fake(tmp_path, "sleep 30"))
     monkeypatch.setenv("TRACEWRIGHT_TIMEOUT", "1")
     with pytest.raises(RefusalError) as error:
-        Api().export_glb("x")
+        Api().fab_check("x", "x")
     assert error.value.reason == "TIMEOUT"
 
 
@@ -103,7 +114,7 @@ def test_the_run_is_sandboxed_and_the_sandbox_is_cleaned(tmp_path, monkeypatch):
     record = tmp_path / "sandbox.txt"
     monkeypatch.setenv("RECORD_PATH", str(record))
     monkeypatch.setenv("TRACEWRIGHT_COMMAND", _fake(tmp_path, 'pwd > "$RECORD_PATH"'))
-    Api().export_glb("x")
+    Api().fab_check("x", "x")
     sandbox = Path(record.read_text().strip())
     assert sandbox != Path.cwd()
     assert not sandbox.exists()

@@ -22,4 +22,4 @@ this repository copies none of them.
 
 ## Row test entries
 
-- `CONN-TRACEWRIGHT-CONNECTOR-R004`: `tests/test_api_client.py::test_fabrication_vectors_run_their_commands` (planned): each fabrication vector runs its declared command inside the project sandbox and an unsafe path refuses INVALID_ARGUMENT.
+- `CONN-TRACEWRIGHT-CONNECTOR-R004`: `tests/test_fabrication_vectors.py::test_fabrication_vectors_run_their_commands`: the fabrication check writes the board and the fabricator rule set into the sandbox, runs the design rules check on them and returns the report; `tests/test_fabrication_vectors.py::test_a_fabrication_check_without_its_inputs_refuses_before_the_run` refuses an empty input with INVALID_ARGUMENT. The quote vector (planned) is not yet served.

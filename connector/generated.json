@@ -39,6 +39,7 @@
   "tracewright_connector/contracts/export_netlist.py",
   "tracewright_connector/contracts/export_pos.py",
   "tracewright_connector/contracts/export_step.py",
+  "tracewright_connector/contracts/fab_check.py",
   "tracewright_connector/contracts/run_drc.py",
   "tracewright_connector/contracts/run_erc.py",
   "tracewright_connector/ontology/tracewright.ttl",

@@ -13,9 +13,9 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 - Ontology: `tracewright_connector/ontology/tracewright.ttl:10` declares the record classes with their catalog parents and the join properties.
 - Tests: `tests/test_api_client.py:22` binds row `CONN-TRACEWRIGHT-CONNECTOR-R001`.
 - Existing rows: `CONN-TRACEWRIGHT-CONNECTOR-R001`, `CONN-TRACEWRIGHT-CONNECTOR-R002`, `CONN-TRACEWRIGHT-CONNECTOR-R003` in [requirements.md](requirements.md).
-- Test of the guard: `tests/test_api_client.py:134` binds row `CONN-TRACEWRIGHT-CONNECTOR-R002`.
-- Refusals: `tests/test_api_client.py:126` binds row `CONN-TRACEWRIGHT-CONNECTOR-R002` over every contract step.
-- Join test: `tests/test_ontology.py:29` binds row `CONN-TRACEWRIGHT-CONNECTOR-R003`.
+- Test of the guard: `tests/test_api_client.py:145` binds row `CONN-TRACEWRIGHT-CONNECTOR-R002`.
+- Refusals: `tests/test_api_client.py:137` binds row `CONN-TRACEWRIGHT-CONNECTOR-R002` over every contract step.
+- Join test: `tests/test_ontology.py:30` binds row `CONN-TRACEWRIGHT-CONNECTOR-R003`.
 - Cross-repo row: `SCION-CONNECTOR-CONTROL-R019.1` (the SDK components the connector builds on).
 
 ## Assumptions
@@ -59,3 +59,7 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 
 - Author: the scaffold, from the sample operations; the authoring agent replaces this line with its own name
 - Reviewer: pending. A different agent must run `spec-red-team`, replace this line with its own name and close every finding it records; the scaffold never claims a review happened
+
+## Open items
+
+- `fab_quote` (the quote and turnaround read of `CONN-TRACEWRIGHT-CONNECTOR-R004`) is not served. No public quote API needs no key: the fabricator quoting interfaces found are partner-only, need an approved account key, and publish no request or response shape outside the partner programme. A fixture recorded without a documented shape would invent fields. The vector waits for a documented quoting interface; it then needs a `kind: mixed` brief with a keyed upstream that refuses cleanly when its key is unset.

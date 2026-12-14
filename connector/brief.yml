@@ -1,8 +1,7 @@
 name: tracewright
 summary: 'PCB design and validation over the KiCad command line: ERC, DRC, netlist, BOM, Gerber, drill,
-  pick-and-place, STEP and glTF export, bounded in a project sandbox. SPICE simulation (ngspice batch)
-  is the documented second toolchain of the merged spicebench scope; one CLI binary per brief is a generator
-  gap. Read-only design artifacts.'
+  pick-and-place, STEP and glTF export, bounded in a project sandbox. A fabrication check runs the design
+  rules check against a fabricator capability profile. Read-only design artifacts.'
 description: Runs KiCad command-line checks and exports for PCB design validation inside a bounded project
   sandbox.
 kind: cli
@@ -133,6 +132,30 @@ cli:
     record:
       class: KiCadGlbModel
       parent: Artifact
+  - name: fab_check
+    summary: 'Check a board against a fabricator capability profile: run the KiCad design rules check
+      with the fabricator''s published minimum track width, clearance and drill size as a custom rule
+      set.'
+    arguments:
+    - board_file
+    - fab_rules
+    inputs:
+      fab.kicad_pcb: board_file
+      fab.kicad_dru: fab_rules
+    args:
+    - pcb
+    - drc
+    - --severity-all
+    - --format
+    - json
+    - --output
+    - fab_drc.json
+    - fab.kicad_pcb
+    artifacts:
+    - fab_drc.json
+    record:
+      class: FabricationCheck
+      parent: Assessment
 joins:
 - question: Do the BOM lines of this KiCad schematic exist in partsbin with stock and lifecycle, and does
     the board target match the firmwright firmware?
@@ -174,7 +197,7 @@ joins:
   keys: ERC and DRC finding ids to firmware review items and part lifecycle states
   owl: KiCadErcReport ercFindings core:Assessment; KiCadDrcReport drcFindings core:Assessment; KiCadGerberSet
     fabricationPackage core:Artifact; KiCadDrillSet drillPackage core:Artifact; KiCadGlbModel viewableModel
-    core:Artifact
+    core:Artifact; FabricationCheck fabricationAssessment core:Assessment
   properties:
   - name: ercFindings
     domain: KiCadErcReport
@@ -191,5 +214,9 @@ joins:
   - name: viewableModel
     domain: KiCadGlbModel
     range: Artifact
-  shacl: every rule check report is filed as an assessment; every export package is an artifact
+  - name: fabricationAssessment
+    domain: FabricationCheck
+    range: Assessment
+  shacl: every rule check report is filed as an assessment; every export package is an artifact; every
+    fabrication check is filed as an assessment
   uql: SELECT ?e ?a WHERE { ?e a tw:KiCadErcReport ; tw:ercFindings ?a }

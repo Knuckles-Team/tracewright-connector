@@ -141,3 +141,22 @@ class Api:
             inputs={},
             artifacts=(),
         )
+
+    def fab_check(self, board_file: str, fab_rules: str) -> dict[str, Any]:
+        """Check a board against a fabricator capability profile: run the KiCad design rules check with the fabricator's published minimum track width, clearance and drill."""
+        _require_argument(board_file, "board_file")
+        _require_argument(fab_rules, "fab_rules")
+        return _run(
+            [
+                "pcb",
+                "drc",
+                "--severity-all",
+                "--format",
+                "json",
+                "--output",
+                "fab_drc.json",
+                "fab.kicad_pcb",
+            ],
+            inputs={"fab.kicad_pcb": board_file, "fab.kicad_dru": fab_rules},
+            artifacts=("fab_drc.json",),
+        )

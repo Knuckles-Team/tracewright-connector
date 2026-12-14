@@ -52,6 +52,11 @@
     rdfs:label "Ki Cad Glb Model" ;
     rdfs:comment "A ki cad glb model record the connector serves." .
 
+:FabricationCheck a owl:Class ;
+    rdfs:subClassOf core:Assessment, core:Concept ;
+    rdfs:label "Fabrication Check" ;
+    rdfs:comment "A fabrication check record the connector serves." .
+
 :lineComponent a owl:ObjectProperty ;
     rdfs:label "line component" ;
     rdfs:comment "Links a ki cad bom to the supplychainitem it joins on." ;
@@ -105,3 +110,9 @@
     rdfs:comment "Links a ki cad glb model to the artifact it joins on." ;
     rdfs:domain :KiCadGlbModel ;
     rdfs:range core:Artifact .
+
+:fabricationAssessment a owl:ObjectProperty ;
+    rdfs:label "fabrication assessment" ;
+    rdfs:comment "Links a fabrication check to the assessment it joins on." ;
+    rdfs:domain :FabricationCheck ;
+    rdfs:range core:Assessment .

@@ -77,4 +77,12 @@ SOURCES = (
         ontology_class="KiCadGlbModel",
         fields={"id": "id"},
     ),
+    source_meta(
+        tool="tracewright_fab_check",
+        source_id="tracewright_fab_check",
+        record_type="FabricationCheck",
+        id_field="id",
+        ontology_class="FabricationCheck",
+        fields={"id": "id"},
+    ),
 )

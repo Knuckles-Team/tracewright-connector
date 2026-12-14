@@ -22,6 +22,8 @@ The records below are the types this connector adds. The row that defines each t
   - Source `tracewright_export_step` read by `tracewright_export_step`.
 - `KiCadGlbModel` (Ki Cad Glb Model) rolls up onto `core:Artifact`, `core:Concept`.
   - Source `tracewright_export_glb` read by `tracewright_export_glb`.
+- `FabricationCheck` (Fabrication Check) rolls up onto `core:Assessment`, `core:Concept`.
+  - Source `tracewright_fab_check` read by `tracewright_fab_check`.
 
 ## Ontology
 
@@ -36,3 +38,4 @@ Join properties the ontology declares:
 - `fabricationPackage` joins `KiCadGerberSet` onto the core class `Artifact`.
 - `drillPackage` joins `KiCadDrillSet` onto the core class `Artifact`.
 - `viewableModel` joins `KiCadGlbModel` onto the core class `Artifact`.
+- `fabricationAssessment` joins `FabricationCheck` onto the core class `Assessment`.
